@@ -6,7 +6,7 @@
 
 This project is a fork of [Re-frame `v1.4.3`](https://github.com/day8/re-frame/tree/v1.4.3) where
 the reactivity is implemented using [Signaali](https://github.com/metosin/signaali)
-via [Siagent](https://github.com/metosin/siagent) instead of [Reagent](https://github.com/reagent-project/reagent).
+without [Reagent](https://github.com/reagent-project/reagent).
 
 It was created:
 - to battle-proof Signaali's API before its release,
@@ -27,7 +27,7 @@ Project status: [experimental](https://github.com/metosin/open-source/blob/main/
 The namespaces were not modified, keep using it as if it was the original Re-frame project.
 
 What's different in the library:
-- Reagent was replaced by Siagent.
+- Reagent was removed.
 - Some small changes were needed in `re-frame.interop` to making it work with Signaali.
 - `re-frame.interop/after-render` won't work exactly in the same way, but most apps don't use it.
 
@@ -36,12 +36,10 @@ What's different in the library:
 In your `deps.edn`, replace the re-frame dependencies with:
 
 ```clojure
-fi.metosin/si-frame {:mvn/version "1.4.3.0"}
+fi.metosin/si-frame {:mvn/version "1.4.3.0-no-siagent"}
 ```
 
-This lib should work for you if:
-- All the Reagent features your Reagent components (if any) are using are supported by [Siagent](https://github.com/metosin/siagent).
-- Your codebase is not directly using the low level implementation of Reagent, e.g. the `reagent.ratom/RAtom` type.
+This lib should work for you if you don't use Reagent in your code base.
 
 ## UIx interop
 

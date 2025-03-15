@@ -1,13 +1,10 @@
 (ns re-frame.interop
   (:require [goog.async.nextTick]
             [goog.events :as events]
-            [reagent.core]
-            [reagent.ratom]
             [signaali.reactive :as sr]))
 
 (defn on-load
   [listener]
-      ;; events/listen throws an exception in react-native environments because addEventListener is not available.
   (try
     (events/listen js/self "load" listener)
     (catch :default _)))
@@ -25,7 +22,7 @@
 (def ^boolean debug-enabled? "@define {boolean}" ^boolean goog/DEBUG)
 
 (defn ratom [x]
-  (reagent.core/atom x))
+  (sr/create-state x {:propagation-filter-fn not=}))
 
 (defn ratom? [x]
   ;; ^:js suppresses externs inference warnings by forcing the compiler to
@@ -38,13 +35,13 @@
   (satisfies? IDeref x))
 
 (defn make-reaction [f]
-  (reagent.ratom/make-reaction f))
+  (sr/create-memo f {:propagation-filter-fn not=}))
 
 (defn add-on-dispose! [a-ratom f]
-  (reagent.ratom/add-on-dispose! a-ratom f))
+  (sr/add-on-dispose-callback a-ratom f))
 
 (defn dispose! [a-ratom]
-  (reagent.ratom/dispose! a-ratom))
+  (sr/dispose a-ratom))
 
 (defn set-timeout! [f ms]
   (js/setTimeout f ms))
@@ -72,4 +69,4 @@
 
 (defn reactive?
   []
-  (reagent.ratom/reactive?))
+  (some? (sr/get-current-observer)))

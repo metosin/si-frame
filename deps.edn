@@ -7,7 +7,7 @@
                                    :scope "provided"}
         org.clojure/clojurescript {:mvn/version "1.10.844"
                                    :scope "provided"}
-        fi.metosin/siagent        {:mvn/version "0.1.0"}
+        fi.metosin/signaali       {:mvn/version "0.1.0"}
         net.cgrand/macrovich      {:mvn/version "0.2.1"}
         org.clojure/tools.logging {:mvn/version "1.1.0"}}
 
@@ -19,7 +19,7 @@
                   :exec-args    {:sync-pom    true
                                  :group-id    "fi.metosin"
                                  :artifact-id "si-frame"
-                                 :version     "1.4.3.0"
+                                 :version     "1.4.3.0-no-siagent"
                                  :jar         "si-frame.jar"}}
 
            ;; clojure -X:deploy
