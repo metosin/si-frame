@@ -7,13 +7,16 @@
 (defn use-subscribe [query-v]
   (let [[subscribe get-snapshot] (uix/use-memo (fn []
                                                  ;;(prn "in use-memo")
-                                                 (let [subscription (sr/with-observer nil
+                                                 (let [subscription (sr/with-run-observer nil
                                                                        #(rf/subscribe query-v))
                                                        subscribe (fn [ping-react-that-something-might-have-changed]
                                                                    (let [signal-watcher (reify
                                                                                           sr/ISignalWatcher
                                                                                           (notify-signal-watcher [this is-for-sure signal-source]
-                                                                                            (ping-react-that-something-might-have-changed)))]
+                                                                                            (ping-react-that-something-might-have-changed))
+
+                                                                                          sr/IReactiveNodeInternals
+                                                                                          (-get-status [this] :up-to-date))]
                                                                      ;;(prn "subscribe")
                                                                      (sr/add-signal-watcher subscription signal-watcher)
                                                                      (fn []

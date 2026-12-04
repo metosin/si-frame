@@ -29,7 +29,7 @@
   ;; generate proper externs. Although not strictly required as
   ;; reagent.ratom/IReactiveAtom is not JS interop it appears to be harmless.
   ;; See https://shadow-cljs.github.io/docs/UsersGuide.html#infer-externs
-  (satisfies? sr/IReactiveNode ^js x))
+  (sr/reactive-node? x))
 
 (defn deref? [x]
   (satisfies? IDeref x))
@@ -69,4 +69,4 @@
 
 (defn reactive?
   []
-  (some? (sr/get-current-observer)))
+  (some? (sr/get-current-run-observer)))
