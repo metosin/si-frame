@@ -36,7 +36,7 @@ What's different in the library:
 In your `deps.edn`, replace the re-frame dependencies with:
 
 ```clojure
-fi.metosin/si-frame {:mvn/version "1.4.3.0-no-siagent"}
+fi.metosin/si-frame {:mvn/version "1.4.3.1"}
 ```
 
 This lib should work for you if you don't use Reagent in your code base.

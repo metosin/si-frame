@@ -4,7 +4,7 @@
   <packaging>jar</packaging>
   <groupId>fi.metosin</groupId>
   <artifactId>si-frame</artifactId>
-  <version>1.4.3.0</version>
+  <version>1.4.3.1</version>
   <name>si-frame</name>
   <description>A fork of Re-frame, with the reactivity provided by Signaali via Siagent</description>
   <inceptionYear>2025</inceptionYear>
@@ -18,18 +18,13 @@
     <url>https://github.com/metosin/si-frame</url>
     <connection>scm:git:git://github.com/metosin/si-frame.git</connection>
     <developerConnection>scm:git:ssh://git@github.com/metosin/si-frame.git</developerConnection>
-    <tag>v1.4.3.0</tag>
+    <tag>v1.4.3.1</tag>
   </scm>
   <dependencies>
     <dependency>
       <groupId>org.clojure</groupId>
       <artifactId>clojure</artifactId>
       <version>1.10.3</version>
-    </dependency>
-    <dependency>
-      <groupId>fi.metosin</groupId>
-      <artifactId>siagent</artifactId>
-      <version>0.1.0</version>
     </dependency>
     <dependency>
       <groupId>org.clojure</groupId>
@@ -40,6 +35,11 @@
       <groupId>org.clojure</groupId>
       <artifactId>clojurescript</artifactId>
       <version>1.10.844</version>
+    </dependency>
+    <dependency>
+      <groupId>fi.metosin</groupId>
+      <artifactId>signaali</artifactId>
+      <version>0.1.2</version>
     </dependency>
     <dependency>
       <groupId>net.cgrand</groupId>

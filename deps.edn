@@ -19,7 +19,7 @@
                   :exec-args    {:sync-pom    true
                                  :group-id    "fi.metosin"
                                  :artifact-id "si-frame"
-                                 :version     "1.4.3.0-no-siagent"
+                                 :version     "1.4.3.1"
                                  :jar         "si-frame.jar"}}
 
            ;; clojure -X:deploy

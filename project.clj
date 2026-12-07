@@ -10,7 +10,7 @@
                                org.clojure/google-closure-library
                                org.clojure/google-closure-library-third-party]]
                  [thheller/shadow-cljs      "2.23.3" :scope "provided"]
-                 [fi.metosin/siagent        "0.1.0"]
+                 [fi.metosin/signaali       "0.1.2"]
                  [net.cgrand/macrovich      "0.2.1"]
                  [org.clojure/tools.logging "1.2.4"]
                  [org.babashka/sci "0.8.40" :scope "provided"]
